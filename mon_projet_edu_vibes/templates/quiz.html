@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EduVibe - Quiz</title>
+    <style>
+        body { background-color: #E3F2FD; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: #FDFBF7; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 500px; text-align: center; border: 2px solid #8D6E63; position: relative;}
+        #timer { font-size: 32px; font-weight: bold; margin-bottom: 20px; color: #4CAF50; transition: color 0.5s; }
+        .question { font-size: 20px; color: #3E2723; margin-bottom: 20px; font-weight: bold; }
+        .options-container { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { padding: 12px; background-color: #E1F5FE; border: 1px solid #03A9F4; border-radius: 8px; cursor: pointer; font-size: 16px; text-align: left; transition: 0.2s; }
+        .option-btn:hover { background-color: #B3E5FC; }
+        #score-final { display: none; }
+        .home-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #1565C0; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <!-- Musique de Kora en arrière-plan (Libre de droits) -->
+    <audio id="kora-music" autoplay loop>
+        <source src="{{ url_for('static', filename='music/kora3.mp3') }}" type="audio/mp3">
+    Votre navigateur ne supporte pas l'élément audio.
+    </audio>
+
+    <div class="container" id="quiz-box">
+        <div id="timer">15</div>
+        <div class="question" id="question-text">Question ici</div>
+        <div class="options-container" id="options-box"></div>
+    </div>
+
+    <div class="container" id="score-final">
+        <h2>Partie Terminée ! 🎉</h2>
+        <p style="font-size: 22px;">Ton score est de : <strong id="points">0</strong> / 10</p>
+        <a href="/dashboard" class="home-link">Retour au menu principal</a>
+    </div>
+
+    <script>
+        // Injection des questions de Flask vers JavaScript via JSON
+        const questions = {{ questions|tojson }};
+        const theme = "{{ theme }}";
+        const level = "{{ level }}";
+
+        let currentIdx = 0;
+        let score = 0;
+        let timeLeft = 15;
+        let timerInterval;
+
+        const timerEl = document.getElementById('timer');
+        const questionEl = document.getElementById('question-text');
+        const optionsBox = document.getElementById('options-box');
+
+        function startTimer() {
+            timeLeft = 15;
+            timerEl.textContent = timeLeft;
+            timerEl.style.color = "#4CAF50"; // Vert au début
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+
+                // Changement dynamique de couleur du chrono
+                if (timeLeft <= 10 && timeLeft > 4) {
+                    timerEl.style.color = "#FF9800"; // Orange
+                } else if (timeLeft <= 4) {
+                    timerEl.style.color = "#F44336"; // Rouge urgent
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    nextQuestion(); // Temps écoulé -> Question suivante
+                }
+            }, 1000);
+        }
+
+        function showQuestion() {
+            if (currentIdx >= questions.length) {
+                endQuiz();
+                return;
+            }
+
+            startTimer();
+            let currentQ = questions[currentIdx];
+            questionEl.textContent = `${currentIdx + 1}. ${currentQ.q}`;
+            optionsBox.innerHTML = '';
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, currentQ.answer);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, correct) {
+            clearInterval(timerInterval);
+            if (selected === correct) {
+                score++;
+            }
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            showQuestion();
+        }
+
+        function endQuiz() {
+            document.getElementById('quiz-box').style.display = 'none';
+            document.getElementById('score-final').style.display = 'block';
+            document.getElementById('points').textContent = score;
+
+            // Envoi du score final au serveur via JSON
+            fetch('/save_score', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ theme: theme, level: level, score: score })
+            });
+        }
+
+        // Lancer le quiz au chargement
+        showQuestion();
+
+        // Forcer la musique à se lancer malgré les blocages navigateurs
+        window.addEventListener('click', () => {
+            document.getElementById('kora-music').play();
+        }, { once: true });
+    </script>
+</body>
+</html>

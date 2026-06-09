@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EduVibe - Menu</title>
+    <style>
+        body { background-color: #E3F2FD; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: #FDFBF7; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border: 2px solid #8D6E63; width: 450px;}
+        h2 { color: #1565C0; }
+        .welcome { color: #5D4037; font-size: 18px; margin-bottom: 30px; }
+        .level-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; font-size: 18px; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; font-weight: bold;}
+        .facile { background-color: #4CAF50; }
+        .moyen { background-color: #FF9800; }
+        .difficile { background-color: #F44336; }
+        .logout { display: inline-block; margin-top: 20px; color: #757575; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>EduVibe - Thème : Science 🧪</h2>
+        <p class="welcome">Prêt pour vibrer, <strong>{{ username }}</strong> ? Choisis ton niveau :</p>
+        
+        <a href="/quiz/science/facile" class="level-btn facile">Niveau Facile</a>
+        <a href="/quiz/science/moyen" class="level-btn moyen">Niveau Moyen</a>
+        <a href="/quiz/science/difficile" class="level-btn difficile">Niveau Difficile</a>
+        
+        <a href="/logout" class="logout">Se déconnecter</a>
+    </div>
+</body>
+</html>

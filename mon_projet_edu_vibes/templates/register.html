@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EduVibe - Inscription</title>
+    <style>
+        body { background-color: #E3F2FD; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: #FDFBF7; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(139, 90, 43, 0.2); width: 350px; text-align: center; border: 2px solid #8D6E63; }
+        h2 { color: #1565C0; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #B0BEC5; border-radius: 8px; }
+        button { width: 95%; padding: 12px; background-color: #8D6E63; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #6D4C41; }
+        a { color: #1565C0; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Créer un compte EduVibe</h2>
+        <form action="/register" method="POST">
+            <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+            <input type="email" name="email" placeholder="Adresse Email" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <button type="submit">S'inscrire</button>
+        </form>
+        <p><a href="/">Déjà inscrit ? Connexion</a></p>
+    </div>
+</body>
+</html>

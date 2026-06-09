@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EduVibe - Connexion</title>
+    <style>
+        body {
+            background-color: #E3F2FD; /* Bleu clair */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #FDFBF7; /* Blanc tirant sur le marron doux */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(139, 90, 43, 0.2);
+            width: 350px;
+            text-align: center;
+            border: 2px solid #8D6E63; /* Accentuation marron */
+        }
+        h1 { color: #1565C0; margin-bottom: 5px; }
+        h3 { color: #8D6E63; font-weight: 400; margin-top: 0; }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #B0BEC5;
+            border-radius: 8px;
+        }
+        button {
+            width: 95%;
+            padding: 12px;
+            background-color: #1E88E5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover { background-color: #1565C0; }
+        a { color: #8D6E63; text-decoration: none; font-size: 14px; }
+        .error { color: red; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EduVibe 🎵</h1>
+        <h3>Apprendre au rythme de la Kora</h3>
+        
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        
+        <form action="/login" method="POST">
+            <input type="email" name="email" placeholder="Votre Email" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+        <p><a href="/register">Pas encore de compte ? S'inscrire ici</a></p>
+    </div>
+</body>
+</html>
